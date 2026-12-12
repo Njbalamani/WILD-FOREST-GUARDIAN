@@ -1,0 +1,26 @@
+package com.wildforest.guardian.domain;
+
+public final class Enums {
+    private Enums() {}
+
+    public enum Role { ADMIN, CONSERVATION_OFFICER, RESEARCHER, FIELD_WORKER, AUDITOR }
+    public enum RegionType { FOREST, PROTECTED_AREA, OBSERVATION_ZONE, HABITAT_REGION, CONSERVATION_BOUNDARY, RESTORATION_SITE }
+    public enum ZoneType { CORE, BUFFER, CORRIDOR, RESTORATION, MONITORING }
+    public enum SourceType { SATELLITE, AERIAL, DRONE }
+    public enum SurveyStatus { PLANNED, IN_PROGRESS, COMPLETED, ABORTED }
+    public enum ChangeType { DEFORESTATION, VEGETATION_DEGRADATION, VEGETATION_RECOVERY, WATER_CHANGE, URBAN_EXPANSION, UNKNOWN }
+    public enum Severity { LOW, MODERATE, HIGH, CRITICAL }
+    public enum ReviewStatus { PENDING_REVIEW, CONFIRMED, DISMISSED }
+    public enum IucnStatus { LC, NT, VU, EN, CR, EW, EX, DD, NE }
+    public enum ObservationMethod { DIRECT_SIGHTING, CAMERA_TRAP, TRACK_SIGN, ACOUSTIC, DRONE_SURVEY, FIELD_SURVEY }
+    public enum ClassificationStatus { PENDING, AUTO_CLASSIFIED, NEEDS_REVIEW, VERIFIED }
+    public enum RiskLevel { LOW, MODERATE, HIGH, EXTREME }
+    public enum FireWorkflowStatus { OPEN, MONITORING, RESPONSE_INITIATED, CLOSED }
+    public enum MetricType { NDVI, EVI, TEMPERATURE_C, HUMIDITY_PCT, RAINFALL_MM, SOIL_MOISTURE_PCT, VEGETATION_COVER_PCT }
+    public enum ProjectStatus { PLANNED, ACTIVE, MONITORING, COMPLETED, ON_HOLD }
+    public enum ActivityType { PLANTING, IRRIGATION, WEEDING, REPLACEMENT, MONITORING, EVIDENCE }
+    public enum OperationType { PATROL, PLANTING, MONITORING, SURVEY, RESPONSE }
+    public enum OperationStatus { SCHEDULED, IN_PROGRESS, COMPLETED, CANCELLED }
+    public enum IncidentCategory { ILLEGAL_LOGGING, POACHING, WILDLIFE_TRADE, ENCROACHMENT, FIRE_INCIDENT, HABITAT_DAMAGE, OTHER }
+    public enum IncidentStatus { REPORTED, TRIAGED, INVESTIGATING, ESCALATED, RESOLVED, CLOSED }
+}

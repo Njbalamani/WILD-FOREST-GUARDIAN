@@ -1,0 +1,35 @@
+﻿name: wildforest-guardian
+
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: wfg-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wildforest
+      POSTGRES_USER: wildforest
+      POSTGRES_PASSWORD: wildforest_dev_password
+    ports:
+      - "55432:5432"
+    volumes:
+      - ../../data/pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wildforest -d wildforest"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: wfg-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "56379:6379"
+    volumes:
+      - ../../data/redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
